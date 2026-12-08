@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Find intercity buses and plan your next journey across Sri Lanka with RoadBus.">
+<title>RoadBus — Your next journey starts here</title>
+<link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 680px)">
+<link rel="preload" as="image" href="/images/hero.webp" media="(min-width: 681px)">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 14H3l4 4M20 7l-4 4M3 17l4-4"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7Zm12 0v3m0 4v3"/></symbol>
+<symbol id="seat" viewBox="0 0 24 24"><path d="M5 3h5l3 10h6a2 2 0 0 1 2 2v5H8L3 6a2 2 0 0 1 2-3Z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+</svg>
+<header class="header shell">
+<a href="/" class="brand" aria-label="RoadBus home"><img src="/images/logo.svg" width="52" height="35" alt=""><span>RoadBus</span></a>
+<nav class="desktop-nav" aria-label="Main navigation">
+<a href="#popular" data-i18n="explore">Explore routes</a><button class="plain" data-open="tickets" data-i18n="tickets">My tickets</button><button class="plain" data-open="help" data-i18n="help">Help</button>
+</nav>
+<div class="header-actions"><label class="sr-only" for="language">Language</label><select id="language" aria-label="Language"><option value="en">EN</option><option value="ta">தமிழ்</option><option value="si">සිංහල</option></select><button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#menu"/></svg></button></div>
+<nav id="mobile-menu" class="mobile-menu" hidden aria-label="Mobile menu"><a href="#popular" data-i18n="explore">Explore routes</a><button data-open="tickets" data-i18n="tickets">My tickets</button><button data-open="help" data-i18n="help">Help</button></nav>
+</header>
+<main id="home" class="shell">
+<section class="journey" aria-label="Find buses">
+<div class="hero">
+<picture><source media="(max-width: 680px)" srcset="/images/hero-mobile.webp"><img fetchpriority="high" src="/images/hero.webp" alt="A Sri Lankan traveller waiting for a coach at a tropical bus terminal" width="1600" height="640"></picture>
+<div class="hero-shade"></div>
+<div class="hero-copy"><span class="hero-tag" data-i18n="tag">Explore Sri Lanka</span><h1 data-i18n="headline">Your next journey starts here.</h1><p data-i18n="subhead">Book bus tickets across Sri Lanka.</p></div>
+<div class="float-tag mint"><svg><use href="#seat"/></svg><span data-i18n="chooseSeat">Choose your seat</span><svg class="float-check"><use href="#check"/></svg></div>
+<div class="float-tag peach"><svg><use href="#bag"/></svg><span data-i18n="ready">Ready to travel</span></div>
+</div>
+<form class="booking layers" id="booking-form">
+<div class="booking-routes">
+<label class="field route-field"><svg><use href="#pin"/></svg><span><span class="field-caption" data-i18n="from">From</span><select id="origin" name="origin" required aria-label="From"><option value="" data-i18n="originPlaceholder">Select origin</option></select></span><svg class="chevron"><use href="#chevron"/></svg></label>
+<button class="swap" type="button" aria-label="Swap departure and destination"><svg><use href="#swap"/></svg></button>
+<label class="field route-field"><svg><use href="#pin"/></svg><span><span class="field-caption" data-i18n="to">To</span><select id="destination" name="destination" required aria-label="To"><option value="" data-i18n="destinationPlaceholder">Select destination</option></select></span><svg class="chevron"><use href="#chevron"/></svg></label>
+</div>
+<label class="field date-field"><svg><use href="#calendar"/></svg><span><span class="field-caption" data-i18n="date">Journey date</span><input type="date" id="date" name="date" required aria-label="Journey date"></span></label>
+<button class="find-button layers" type="submit"><span data-i18n="find">Find buses</span><svg><use href="#arrow"/></svg></button>
+<p id="form-error" role="alert" hidden></p>
+</form>
+</section>
+<section id="results" hidden class="results" aria-live="polite"><div class="section-heading"><h2 id="results-title" data-i18n="results">Available buses</h2><button type="button" class="plain" id="clear-results" data-i18n="close">Close</button></div><div id="results-content"></div></section>
+<section id="popular" class="popular">
+<div class="section-heading"><h2 data-i18n="popular">Popular journeys</h2><button class="route-toggle plain" aria-expanded="false"><span data-i18n="viewAll">View all</span><svg><use href="#arrow"/></svg></button></div>
+<div class="route-grid">
+<button class="route-card peach layers" data-origin="Colombo" data-destination="Jaffna"><img src="/images/jaffna.webp" alt="" width="380" height="198" loading="lazy"><span class="route-name"><span data-city="Colombo">Colombo</span><span class="route-sep"> → </span><span data-city="Jaffna">Jaffna</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+<button class="route-card mint layers" data-origin="Colombo" data-destination="Kandy"><img src="/images/kandy.webp" alt="" width="380" height="198" loading="lazy"><span class="route-name"><span data-city="Colombo">Colombo</span><span class="route-sep"> → </span><span data-city="Kandy">Kandy</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+<button class="route-card lavender layers" data-origin="Colombo" data-destination="Galle"><div class="route-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M8 20V9h8v11M7 9l5-6 5 6M12 13v3M3 16h5m8 0h5"/></svg></div><span class="route-name"><span data-city="Colombo">Colombo</span><span class="route-sep"> → </span><span data-city="Galle">Galle</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+<button class="route-card peach layers more" hidden data-origin="Jaffna" data-destination="Colombo"><span class="route-name"><span data-city="Jaffna">Jaffna</span> → <span data-city="Colombo">Colombo</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+<button class="route-card mint layers more" hidden data-origin="Colombo" data-destination="Trincomalee"><span class="route-name"><span data-city="Colombo">Colombo</span> → <span data-city="Trincomalee">Trincomalee</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+<button class="route-card lavender layers more" hidden data-origin="Colombo" data-destination="Matara"><span class="route-name"><span data-city="Colombo">Colombo</span> → <span data-city="Matara">Matara</span></span><span class="route-arrow"><svg><use href="#arrow"/></svg></span></button>
+</div></section>
+<section class="benefits" aria-label="Booking features">
+<div><span class="benefit-icon mint"><svg><use href="#bolt"/></svg></span><span><strong data-i18n="quick">Book in minutes</strong><small data-i18n="quickDesc">Find routes, pick your trip and book quickly.</small></span></div>
+<div><span class="benefit-icon lavender"><svg><use href="#seat"/></svg></span><span><strong data-i18n="chooseSeat">Choose your seat</strong><small data-i18n="seatDesc">See the seating layout and pick your preferred seat.</small></span></div>
+<div><span class="benefit-icon peach"><svg><use href="#ticket"/></svg></span><span><strong data-i18n="digital">Digital tickets</strong><small data-i18n="digitalDesc">Keep your journey details on your phone.</small></span></div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> RoadBus</span><button class="plain" data-open="help" data-i18n="help">Help</button></footer>
+</main>
+<nav class="bottom-nav" aria-label="Quick navigation"><a class="active" href="#home"><svg><use href="#home"/></svg><span data-i18n="home">Home</span></a><button data-open="tickets"><svg><use href="#ticket"/></svg><span data-i18n="tickets">My tickets</span></button><button data-open="help"><svg><use href="#help"/></svg><span data-i18n="help">Help</span></button></nav>
+<dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dialog-close" aria-label="Close dialog">×</button></div><p id="dialog-text"></p></dialog>
+</body>
+</html>
