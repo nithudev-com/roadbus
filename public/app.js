@@ -37,13 +37,13 @@ function renderResult(state){
  const message=(key)=>{const p=document.createElement('p');p.className='result-message';p.textContent=tr(key);target.append(p);};
  if(state.key){message(state.key);if(state.key==='failed'){const btn=document.createElement('button');btn.className='plain';btn.textContent=tr('retry');btn.addEventListener('click',()=>form.requestSubmit());target.append(btn);}return;}
  if(!state.trips.length){message('empty');return;}
+ if(state.demo){const notice=document.createElement('p');notice.className='demo-notice';notice.textContent='Demo schedules only — explore the booking experience. No real tickets will be issued.';target.append(notice);}
  for(const t of state.trips){
   const card=document.createElement('article');card.className='trip';
   const info=document.createElement('div');const name=document.createElement('strong');name.textContent=t.operator_name;const schedule=document.createElement('small');schedule.textContent=t.departure_time.slice(0,5)+' → '+t.arrival_time.slice(0,5)+' · '+t.bus_type;
   const seats=document.createElement('small');seats.textContent=t.available_seats+' '+tr('seats');info.append(name,schedule,seats);
-  const fare=document.createElement('span');fare.className='fare';fare.textContent='LKR '+Number(t.fare_lkr).toLocaleString('en-LK',{maximumFractionDigits:2});card.append(info,fare);target.append(card);
+  const fare=document.createElement('span');fare.className='fare';fare.textContent='LKR '+Number(t.fare_lkr).toLocaleString('en-LK',{maximumFractionDigits:2});const action=document.createElement('div');action.className='trip-action';action.append(fare);const link=document.createElement('a');link.className='trip-select layers';link.textContent=tr('chooseSeat')+' →';link.href='/seats.html?'+new URLSearchParams({id:t.id,origin:t.origin||state.journey.origin,destination:t.destination||state.journey.destination,date:t.journey_date||state.journey.date});if(t.available_seats>0)action.append(link);else{const full=document.createElement('small');full.textContent='Sold out';action.append(full);}card.append(info,action);target.append(card);
  }
- message('bookingPending');
 }
 function showResult(state){resultState=state;$('#results').hidden=false;renderResult(state);}
 form.addEventListener('submit',async e=>{
@@ -60,7 +60,7 @@ form.addEventListener('submit',async e=>{
   if(controller!==pending)return;
   const data=await response.json();
   if(!response.ok){showResult({key:response.status===503?'unavailable':'failed'});return;}
-  showResult({trips:Array.isArray(data.trips)?data.trips:[]});
+  showResult({trips:Array.isArray(data.trips)?data.trips:[],demo:data.demo,journey:{origin:origin.value,destination:dest.value,date:date.value}});
  }catch(err){if(err.name!=='AbortError'&&controller===pending)showResult({key:'failed'});}
  finally{if(controller===pending){pending=null;button.disabled=false;form.removeAttribute('aria-busy');}}
 });
@@ -73,7 +73,7 @@ const menu=$('#mobile-menu'), menuButton=$('.menu-button');function closeMenu(){
 menuButton.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuButton.setAttribute('aria-expanded',String(!menu.hidden));});
 menu.addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 const dialog=$('#info-dialog');function renderDialog(kind){$('#dialog-title').textContent=tr(kind);$('#dialog-text').textContent=tr(kind==='tickets'?'ticketText':'helpText');}
-$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{dialog.dataset.kind=b.dataset.open;renderDialog(b.dataset.open);dialog.showModal();closeMenu();}));
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.open==='tickets'){location.href='/tickets.html';return;}dialog.dataset.kind=b.dataset.open;renderDialog(b.dataset.open);dialog.showModal();closeMenu();}));
 $('#dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 $('#language').addEventListener('change',e=>setLanguage(e.target.value));

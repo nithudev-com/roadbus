@@ -1,10 +1,7 @@
 'use strict';
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path');const handler=require('../api/search');
+process.env.NODE_ENV='development';
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const handlers={search:require('../api/search'),seats:require('../api/seats'),reserve:require('../api/reserve'),ticket:require('../api/ticket'),admin:require('../api/admin')};
 const root=path.resolve(__dirname,'../public'),mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp'};
-http.createServer(async(req,res)=>{
- const url=new URL(req.url,'http://localhost');
- if(url.pathname==='/api/search'){req.query=Object.fromEntries(url.searchParams);res.status=function(s){this.statusCode=s;return this};res.json=function(o){this.setHeader('Content-Type','application/json');this.end(JSON.stringify(o));return this};return handler(req,res);}
- const file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
- if(!file.startsWith(root+path.sep)){res.writeHead(404);return res.end();}
- fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.end(data);});
-}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('RoadBus ready'));
+http.createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');if(url.pathname.startsWith('/api/')){const h=handlers[url.pathname.slice(5)];if(!h){res.writeHead(404);return res.end();}req.query=Object.fromEntries(url.searchParams);let chunks=[];for await(const c of req)chunks.push(c);req.body=Buffer.concat(chunks).toString();res.status=function(s){this.statusCode=s;return this};res.json=function(o){this.setHeader('Content-Type','application/json');this.end(JSON.stringify(o));return this};return h(req,res);}
+const p=url.pathname==='/'?'/index.html':url.pathname==='/admin'||url.pathname==='/admin/'?'/admin/index.html':url.pathname;const file=path.resolve(root,'.'+p);if(!file.startsWith(root+path.sep)){res.writeHead(404);return res.end();}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.end(data);});}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('RoadBus ready'));

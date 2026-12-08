@@ -1,17 +1,8 @@
 # RoadBus
+Responsive guest-first Sri Lankan bus booking portal. Existing logo and palette; English/Tamil/Sinhala homepage; seat picker with dynamic layouts, right-hand steering, demo mode, and staff-only /admin.
 
-Responsive Sri Lankan bus-search homepage. Approved desktop and mobile designs, English/Tamil/Sinhala, optimized local WebP art, guest-first navigation, no account registration.
+## Run and deploy
+`npm run dev` for local development; `npm test` for unit tests. Vercel serves public/ and API functions. Configure the variables in .env.example as secrets (never commit actual values). The admin password is scrypt-hashed; sessions are signed HTTP-only cookies. See supabase/roadbus_schema.sql for the dedicated RoadBus project schema. Provision a random 32-byte hex gateway token and store only its SHA-256 hash in roadbus_private.gateway_secret. The gateway exposes a fixed action allowlist and requires the server-held token; tables and direct RPCs are not exposed to anon/authenticated roles.
 
-## Run locally
-`npm run dev` then open http://localhost:3000. `npm test` runs schedule endpoint tests.
-
-## Hosting and Supabase
-Vercel serves `public/` and the read-only `api/search.js` function. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (or legacy anon key) in Vercel environment variables for the **RoadBus** project only. Never use a service-role or secret key.
-
-The supplied search adapter expects the read-only Data API relation `public.roadbus_public_trips` with:
-- origin, destination (English city name), journey_date (date)
-- id, operator_name, bus_type, departure_time, arrival_time, available_seats, fare_lkr
-
-Map the existing RoadBus schedule schema to this public-safe relation, granting SELECT only for published schedule data, using row-level security and minimum privileges as appropriate. Do not expose passenger, payment or private operator data. The relation and real schedule records are not provisioned by this repository.
-
-Until the correct RoadBus database is connected, searches display an explicit unavailable message rather than fabricated trips. The homepage is functional; seat reservations, payment and ticket retrieval require separate backend implementation and are not enabled. Destination images are illustrative generated visuals.
+## Demo and live services
+Demo schedules are shown only until the first real service is published. Drafts do not disable demos. Once a service has ever been published, its was_published flag permanently disables demo search; cancelled services remain in the database. Demo bookings are entirely client-side and are labelled; no payment or personal details are transmitted. Live seat reservations are atomic and concurrency-checked, hold seats for 15 minutes and require admin confirmation. No payment provider is integrated. Customer contact details are restricted to authenticated admin endpoints. The administrator should verify payment/booking requirements before confirming. 
