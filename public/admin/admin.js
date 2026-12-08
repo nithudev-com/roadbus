@@ -6,7 +6,7 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'n
 const money=n=>'LKR '+Number(n).toLocaleString('en-LK');
 async function api(action,body){const r=await fetch('/api/admin?action='+encodeURIComponent(action),{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});let data={};try{data=await r.json()}catch{}if(!r.ok)throw Object.assign(new Error(data.error||'request_failed'),{status:r.status});return data;}
 function message(el,text){el.textContent=text||'';el.hidden=!text;}
-function setAuth(s){database=Boolean(s.database);$('#login').hidden=!s.authenticated;$('#dashboard').hidden=!s.authenticated;$('#logout').hidden=!s.authenticated;if(s.authenticated){$('#db-warning').hidden=database;$('#new-service').disabled=!database;if(database)refresh();}}
+function setAuth(s){database=Boolean(s.database);$('#login').hidden=Boolean(s.authenticated);$('#dashboard').hidden=!s.authenticated;$('#logout').hidden=!s.authenticated;if(s.authenticated){$('#db-warning').hidden=database;$('#new-service').disabled=!database;if(database)refresh();}}
 function empty(target,text){const p=document.createElement('p');p.className='empty';p.textContent=text;target.append(p);}
 function node(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e;}
 function action(label,fn){const b=node('button',label,'small-button');b.type='button';b.addEventListener('click',fn);return b;}
